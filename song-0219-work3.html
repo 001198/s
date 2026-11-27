@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>城市旅行写生本交流夜 · City Sketchbook Night</title>
+    <style>
+        /* 必须声明的 .page 样式，仅修改了背景色为海盐青 */
+        .page {
+            display: inline-block;
+            background-color: #E3F7F7;   /* 学号尾号9：海盐青 */
+            box-shadow: 0 0 30px rgba(80, 58, 35, 0.25);
+            text-align: left;
+            max-width: 720px;
+        }
+
+        /* 并集选择器：所有标题统一字体 */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: "Georgia", "宋体", serif;
+            letter-spacing: 1px;
+        }
+
+        /* 后代选择器：div 里的 table 里的超级链接才会触发 */
+        div table a {
+            color: #0b5e5e;
+            text-decoration: underline dotted;
+            font-weight: bold;
+        }
+        div table a:hover {
+            color: #c45d1a;
+            text-decoration: underline wavy;
+        }
+
+        /* 链接伪类 */
+        a:link {
+            color: #1a6b6b;
+            text-decoration: none;
+        }
+        a:visited {
+            color: #5e4b8b;
+            text-decoration: none;
+        }
+        a:hover {
+            color: #d35400;
+            text-decoration: underline;
+        }
+        a:active {
+            color: #b03a2e;
+            background-color: #fff3cd;
+        }
+
+        /* ID 选择器 p#intro：强调重要提示 */
+        p#intro {
+            font-size: 1.25em;
+            font-weight: bold;
+            color: #a04000;
+            background-color: #fff8e7;
+            padding: 10px 14px;
+            border-left: 6px solid #d35400;
+            border-radius: 4px;
+        }
+
+        /* 带类名的链接 */
+        a.red {
+            color: #c0392b;
+            font-weight: bold;
+            border-bottom: 2px dashed #c0392b;
+        }
+        a.red:hover {
+            background-color: #fdecea;
+        }
+        a.blue {
+            color: #1f618d;
+            font-weight: bold;
+            border-bottom: 2px dashed #1f618d;
+        }
+        a.blue:hover {
+            background-color: #eaf2f8;
+        }
+
+        /* 伪元素 */
+        p::first-letter {
+            font-size: 2em;
+            font-weight: bold;
+            color: #0e6655;
+            float: left;
+            line-height: 0.9;
+            margin-right: 4px;
+        }
+        div::first-line {
+            font-weight: 600;
+            color: #1a5276;
+        }
+
+        /* 页面内辅助样式（不影响必须项） */
+        body {
+            margin: 0;
+            padding: 24px;
+            background-color: #f5fbfb;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            color: #223;
+            line-height: 1.65;
+        }
+        .page {
+            padding: 30px 36px;
+            border-radius: 18px;
+            vertical-align: top;
+        }
+        .section {
+            margin-bottom: 28px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #b9dede;
+        }
+        .section:last-child {
+            border-bottom: none;
+        }
+        h1 {
+            font-size: 2.1em;
+            color: #0b4f4f;
+            margin-top: 6px;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 0 #ffffff;
+        }
+        h2 {
+            font-size: 1.6em;
+            color: #146b6b;
+            border-left: 8px solid #2e8b8b;
+            padding-left: 14px;
+        }
+        h3 {
+            font-size: 1.3em;
+            color: #1c6e6e;
+            margin-bottom: 10px;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 12px 0;
+            font-size: 0.98em;
+            background-color: #ffffffd8;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            border: 1px solid #9bc7c7;
+            padding: 10px 12px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #cdeaea;
+            color: #0b3f3f;
+            font-weight: bold;
+        }
+        tr:nth-child(even) td {
+            background-color: #f3fdfd;
+        }
+        .notice {
+            background-color: #fff9ec;
+            border: 1px solid #e6c78a;
+            border-radius: 10px;
+            padding: 16px 20px;
+            color: #5e4200;
+            font-size: 0.95em;
+        }
+        .notice::first-line {
+            font-weight: bold;
+            color: #8a5a00;
+        }
+        .link-box {
+            background-color: #ffffffb8;
+            padding: 16px 22px;
+            border-radius: 12px;
+            border: 1px solid #b2d8d8;
+        }
+    .link-box a {
+            display: inline-block;
+            margin-right: 28px;
+            padding: 6px 4px;
+            font-size: 1.02em;
+        }
+        .intro-text {
+            text-indent: 2em;
+            margin: 12px 0;
+        }
+        .small-note {
+            font-size: 0.92em;
+            color: #3d6b6b;
+        }
+    </style>
+</head>
+<body>
+
+<div class="page">
+
+    <!-- ① 顶部标题区 -->
+    <div class="section">
+        <h1>趵突泉街 · 城市旅行写生本交流夜</h1>
+        <p class="small-note">City Sketchbook Night · 用画笔与文字记录旅途</p>
+    </div>
+
+    <!-- ② 活动介绍区 -->
+    <div class="section">
+        <h2 id="intro">活动介绍 · 带上你的写生本，一起漫游城市</h2>
+
+        <p class="intro-text">
+            每一段 <strong>travel</strong> 都不只是位移，而是一次重新发现城市的契机。
+            这个夜晚，我们相聚在趵突泉街附近的独立书店，翻开各自的旅行写生本，
+            分享那些藏在街角、泉边、老巷里的线条与颜色。
+            无论你是习惯用钢笔速写，还是喜欢水彩晕染，这里都欢迎你把旅途中的
+            城市记忆带来。
+        </p>
+
+        <p class="intro-text">
+            活动将围绕“城市旅行写生本”展开：先由三位发起人展示他们近期的
+            <strong>journey</strong> 手账与速写本，随后进入自由交流环节。
+            你可以现场翻看别人的本子，也可以当场画下书店窗外的街景。
+            我们相信，速写不只是记录，更是一种与城市对话的方式。
+        </p>
+
+        <p class="intro-text">
+            如果你愿意，还可以带上你在其他城市旅行时收集的车票、树叶、糖纸，
+            把它们贴进写生本，让旅途的痕迹与笔触交织在一起。
+            这个夜晚，我们不做评判，只做分享与记录。
+        </p>
+
+        <p id="intro">
+            ⚠️ 重要提示：请自带写生本、速写笔或水彩工具；现场提供少量画纸与铅笔，
+            但数量有限。活动免费，座位需提前预约，请勿空降哦。
+        </p>
+    </div>
+
+    <!-- ③ 活动报名信息表格区 -->
+    <div class="section">
+        <h3>报名信息一览 · 写生本交流夜（第 9 期）</h3>
+
+        <table>
+            <tr>
+                <th>姓名 / 昵称</th>
+                <th>写生媒介</th>
+                <th>旅行记录偏好</th>
+                <th>个人速写主页</th>
+            </tr>
+            <tr>
+                <td>林小满</td>
+                <td>钢笔速写 + 水彩</td>
+                <td>喜欢记录老城巷与泉水</td>
+                <td><a href="https://example.com/sketch-lin" target="_blank">@小满的速写本</a></td>
+            </tr>
+            <tr>
+                <td>周远行</td>
+                <td>铅笔淡彩</td>
+                <td>偏爱旅行中的火车站与市集</td>
+                <td><a href="https://example.com/sketch-zhou" target="_blank">@远行记录</a></td>
+            </tr>
+            <tr>
+                <td>阿泉</td>
+                <td>马克笔 + 拼贴</td>
+                <td>城市旅行手账与车票收藏</td>
+                <td><a href="https://example.com/sketch-quan" target="_blank">@阿泉的旅途拼贴</a></td>
+            </tr>
+            <tr>
+                <td>Mia（米娅）</td>
+                <td>数字速写</td>
+                <td>喜欢在旅途中画咖啡馆和窗景</td>
+                <td><a href="https://example.com/sketch-mia" target="_blank">@Mia 的城市速写</a></td>
+            </tr>
+        </table>
+
+        <p class="small-note">
+            * 表格中的链接均为演示链接，实际报名请通过下方“在线咨询”跳转。
+        </p>
+    </div>
+
+    <!-- ④ 页面链接区（已更正：往期活动照片跳转到自己的 work2） -->
+    <div class="section">
+        <div class="link-box">
+            <a class="red" href="song-0219-work2.html" target="_blank">
+                📷 查看往期活动照片 · 旅途速写记录
+            </a>
+            <a class="blue" href="job3.html">
+                ✏️ 在线咨询活动详情 · 写下你的旅行笔记
+            </a>
+        </div>
+        <p class="small-note" style="margin-top:12px;">
+            红色链接跳转到第二次作业页面查看往期活动照片；蓝色链接跳转到第三次作业页面进行在线咨询。
+        </p>
+    </div>
+
+    <!-- ⑤ 底部公告区 -->
+    <div class="notice">
+        <p>
+            📌 公告一：活动时间定于本周六晚 19:00–21:30，地点在趵突泉街“泉边书房”二层。<br>
+            请提前 10 分钟到场，以便布置写生工具与交流区域。
+        </p>
+        <p>
+            📌 公告二：现场设有“旅行速写角”，提供两张长桌与台灯；<br>
+            如果你有喜欢的旅行小物件，欢迎带来与大家分享。
+        </p>
+        <p>
+            📌 公告三：活动结束后，我们会把大家的写生本片段整理成线上“城市旅行记录”小辑，<br>
+            仅用于社团内部交流，发布前会征得本人同意。
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>
