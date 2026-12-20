@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文创礼品线上商城</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+    <div class="topbar">
+        <div class="brand">文创礼品商城<small>学号尾号9专属</small></div>
+        <div class="top-note">🎁 时间优惠：11:30-13:30减4元｜18:30-21:30减6元</div>
+        <a href="#cart" class="cart-link">🛒 购物车</a>
+    </div>
+    <div class="hero">
+        <div>
+            <div class="eyebrow">线上文创礼品店</div>
+            <h1>精选文创好礼</h1>
+            <div class="hero-text">手账本、摆件、礼盒，挑选一份心意礼物送给自己与亲友，限时时段享时间优惠。</div>
+            <a href="#goods" class="hero-link">去选购商品</a>
+        </div>
+        <div class="hero-icon">🎁</div>
+    </div>
+    <div class="clock-order-grid">
+        <!-- 时钟面板 -->
+        <div class="panel">
+            <h2>🕒 当前时间</h2>
+            <div class="clock">
+                <i class="num n12">12</i><i class="num n1">1</i><i class="num n2">2</i><i class="num n3">3</i>
+                <i class="num n4">4</i><i class="num n5">5</i><i class="num n6">6</i><i class="num n7">7</i>
+                <i class="num n8">8</i><i class="num n9">9</i><i class="num n10">10</i><i class="num n11">11</i>
+                <div class="hand hour" id="hourHand"></div>
+                <div class="hand minute" id="minHand"></div>
+                <div class="hand second" id="secHand"></div>
+                <div class="pin"></div>
+            </div>
+            <div class="digital" id="digitalTime">00:00:00</div>
+            <div class="date" id="dateStr">2025-01-01</div>
+            <div class="time-rule" id="timeDiscountTip">时间优惠提示</div>
+        </div>
+        <!-- 购物车结算面板 -->
+        <div class="panel" id="cart">
+            <h2>🛒 购物车结算</h2>
+            <div class="cart-items" id="cartBox">
+                <p>购物车暂无商品</p>
+            </div>
+            <div class="summary">
+                <div>
+                    <p>商品总额</p>
+                    <b id="sumTotal">0.00</b>
+                </div>
+                <div>
+                    <p>配送费</p>
+                    <b id="deliveryFee">0.00</b>
+                </div>
+                <div>
+                    <p>金额优惠</p>
+                    <b id="moneyDiscount">0.00</b>
+                </div>
+                <div>
+                    <p>⏰时间优惠</p>
+                    <b id="timeDiscount">0.00</b>
+                </div>
+                <div class="pay-total">
+                    <p>应付总金额</p>
+                    <b id="payTotal">0.00</b>
+                </div>
+            </div>
+            <div class="message" id="msgBox"></div>
+            <input class="checkout-btn" type="button" value="提交结算" onclick="checkout()">
+        </div>
+    </div>
+    <!-- 商品区域 -->
+    <div class="goods-heading" id="goods">
+        <h2>🎁 商品列表</h2>
+        <p>学号尾号9｜文创礼品主题商城</p>
+    </div>
+    <div class="goods-grid">
+        <!--商品1-->
+        <div class="goods-card">
+            <div class="goods-picture">
+                📒
+                <i>热销</i>
+            </div>
+            <h3>精致手账本礼盒</h3>
+            <p class="goods-desc">文艺手账套装，含贴纸胶带，送礼自用两相宜</p>
+            <div class="goods-price">¥49.00</div>
+            <input type="button" value="加入购物车" onclick="addGoods(0)">
+        </div>
+        <!--商品2-->
+        <div class="goods-card">
+            <div class="goods-picture">
+                🧩
+                <i>新品</i>
+            </div>
+            <h3>艺术拼图摆件</h3>
+            <p class="goods-desc">国风装饰拼图，完成后可做桌面摆件</p>
+            <div class="goods-price">¥39.00</div>
+            <input type="button" value="加入购物车" onclick="addGoods(1)">
+        </div>
+        <!--商品3-->
+        <div class="goods-card">
+            <div class="goods-picture">
+                🕯️
+                <i>爆款</i>
+            </div>
+            <h3>香薰文创礼盒</h3>
+            <p class="goods-desc">氛围感香薰礼盒，节日礼物优选</p>
+            <div class="goods-price">¥55.00</div>
+            <input type="button" value="加入购物车" onclick="addGoods(2)">
+        </div>
+    </div>
+    <div class="rules">
+        <h2>📋优惠规则</h2>
+        <div class="rules-grid">
+            <div>
+                <b>时间优惠（尾号9）</b>
+                <p>11:30-13:30 减4元<br>18:30-21:30 减6元</p>
+            </div>
+            <div>
+                <b>金额配送规则</b>
+                <p>不足59元：免配送费<br>59-98元：+6元配送费<br>≥99元：立减10元免配送费</p>
+            </div>
+            <div>
+                <b>计算公式</b>
+                <p>最终应付 = 商品总额+配送费-金额优惠-时间优惠</p>
+            </div>
+        </div>
+        <p class="note">说明：本页面为课程模拟作业，非真实电商网站。</p>
+    </div>
+    <div class="footer">第4次上机作业｜学号尾号9 文创礼品商城</div>
+</div>
+<script>
+// 商品数组
+const goodsList = [
+    {name:"精致手账本礼盒",price:49},
+    {name:"艺术拼图摆件",price:39},
+    {name:"香薰文创礼盒",price:55}
+];
+//购物车数组 {id,count}
+let cart = [];
+// ==========时钟==========
+const hourHand = document.getElementById("hourHand");
+const minHand = document.getElementById("minHand");
+const secHand = document.getElementById("secHand");
+const digitalTimeDom = document.getElementById("digitalTime");
+const dateStrDom = document.getElementById("dateStr");
+const timeDiscountTipDom = document.getElementById("timeDiscountTip");
+function updateClock(){
+    let now = new Date();
+    let h = now.getHours();
+    let m = now.getMinutes();
+    let s = now.getSeconds();
+    //指针角度
+    let secDeg = s*6;
+    let minDeg = m*6 + s*0.1;
+    let hourDeg = (h%12)*30 + m*0.5;
+    secHand.style.transform = `translateX(-50%) rotate(${secDeg}deg)`;
+    minHand.style.transform = `translateX(-50%) rotate(${minDeg}deg)`;
+    hourHand.style.transform = `translateX(-50%) rotate(${hourDeg}deg)`;
+    //数字时间
+    let hh = String(h).padStart(2,"0");
+    let mm = String(m).padStart(2,"0");
+    let ss = String(s).padStart(2,"0");
+    digitalTimeDom.innerText = `${hh}:${mm}:${ss}`;
+    //日期
+    let y = now.getFullYear();
+    let mo = String(now.getMonth()+1).padStart(2,"0");
+    let d = String(now.getDate()).padStart(2,"0");
+    dateStrDom.innerText = `${y}-${mo}-${d}`;
+    //====尾号9时间优惠判断====
+    //时段1：11:30‑13:30 减4；时段2：18:30‑21:30 减6
+    let totalMinutes = h*60 + m;
+    let discountTimeValue = 0;
+    let tipText = "当前不在优惠时间段";
+    let t1Start = 11*60+30;
+    let t1End = 13*60+30;
+    let t2Start = 18*60+30;
+    let t2End = 21*60+30;
+    if(totalMinutes >= t1Start && totalMinutes <= t1End){
+        discountTimeValue =4;
+        tipText = "🔥正在优惠时段1(11:30‑13:30)，时间优惠‑4元";
+    }else if(totalMinutes >= t2Start && totalMinutes <= t2End){
+        discountTimeValue =6;
+        tipText = "🔥正在优惠时段2(18:30‑21:30)，时间优惠‑6元";
+    }
+    timeDiscountTipDom.innerText = tipText;
+    return discountTimeValue;
+}
+setInterval(updateClock,1000);
+//====购物车操作====
+//加入购物车
+function addGoods(goodsId){
+    let findIdx = cart.findIndex(item=>item.id===goodsId);
+    if(findIdx>=0){
+        cart[findIdx].count +=1;
+    }else{
+        cart.push({id:goodsId,count:1});
+    }
+    renderCart();
+}
+//移除商品
+function removeGoods(goodsId){
+    let findIdx = cart.findIndex(item=>item.id===goodsId);
+    if(findIdx>=0){
+        cart[findIdx].count -=1;
+        if(cart[findIdx].count <=0){
+            cart.splice(findIdx,1);
+        }
+    }
+    renderCart();
+}
+//渲染购物车面板
+function renderCart(){
+    const cartBox = document.getElementById("cartBox");
+    if(cart.length===0){
+        cartBox.innerHTML = "<p>购物车暂无商品</p>";
+    }else{
+        let html = "";
+        cart.forEach(item=>{
+            let g = goodsList[item.id];
+            let subTotal = g.price * item.count;
+            html += `
+            <div class="cart-row">
+                <p>${g.name}</p>
+                <p>×${item.count}</p>
+                <div>
+                    <b>¥${subTotal.toFixed(2)}</b>
+                    <input type="button" value="移除" onclick="removeGoods(${item.id})">
+                </div>
+            </div>
+            `
+        });
+        cartBox.innerHTML = html;
+    }
+    calcAllMoney();
+}
+//计算全部金额
+function calcAllMoney(){
+    //1.商品总额
+    let sumTotal =0;
+    cart.forEach(item=>{
+        let g = goodsList[item.id];
+        sumTotal += g.price * item.count;
+    });
+    //2.获取当前时间优惠
+    let now = new Date();
+    let h = now.getHours();
+    let m = now.getMinutes();
+    let totalMinutes = h*60+m;
+    let timeDiscountValue =0;
+    let t1Start =11*60+30;
+    let t1End =13*60+30;
+    let t2Start =18*60+30;
+    let t2End =21*60+30;
+    if(totalMinutes >= t1Start && totalMinutes <= t1End){
+        timeDiscountValue =4;
+    }else if(totalMinutes >= t2Start && totalMinutes <= t2End){
+        timeDiscountValue =6;
+    }
+    //3.配送费、金额优惠
+    let deliveryFee = 0;
+    let moneyDiscount = 0;
+    if(sumTotal <59){
+        deliveryFee = 0;
+        moneyDiscount =0;
+    }else if(sumTotal >=59 && sumTotal <99){
+        deliveryFee =6;
+        moneyDiscount =0;
+    }else{ // >=99
+        deliveryFee =0;
+        moneyDiscount =10;
+    }
+    //最终应付
+    let payTotal = sumTotal + deliveryFee - moneyDiscount - timeDiscountValue;
+    if(payTotal <0) payTotal =0;
+    //赋值dom
+    document.getElementById("sumTotal").innerText = sumTotal.toFixed(2);
+    document.getElementById("deliveryFee").innerText = deliveryFee.toFixed(2);
+    document.getElementById("moneyDiscount").innerText = moneyDiscount.toFixed(2);
+    document.getElementById("timeDiscount").innerText = timeDiscountValue.toFixed(2);
+    document.getElementById("payTotal").innerText = payTotal.toFixed(2);
+}
+//结算按钮
+function checkout(){
+    const msgBox = document.getElementById("msgBox");
+    if(cart.length ===0){
+        msgBox.innerText = "请先加入商品到购物车！";
+        return;
+    }
+    msgBox.innerText = "✅模拟结算成功！(本网站仅课程模拟，无真实支付)";
+}
+//页面一加载立刻跑一次时钟与渲染
+window.onload = function(){
+    updateClock();
+    renderCart();
+}
+</script>
+</body>
+</html>
